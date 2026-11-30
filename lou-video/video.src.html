@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Luckiest Guy';src:url(fonts/luckiest.woff2) format('woff2')}
+@font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format('woff2');font-weight:200 1000}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#ffe14d;color:#1d1410;font-family:Nunito,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:800px;overflow:hidden;border-bottom:8px solid #1d1410;background:#3b2416}
+#stage>svg{position:absolute;inset:0;width:100%;height:100%}
+#chip{position:absolute;left:36px;top:30px;background:#ff4f2e;color:#fff;font:400 50px/1 'Luckiest Guy';padding:18px 26px 10px;border-radius:20px;border:6px solid #1d1410;box-shadow:8px 8px 0 #1d1410}
+#band{position:absolute;left:0;top:808px;width:1920px;height:272px;display:flex;gap:28px;align-items:center;padding:0 36px;box-sizing:border-box}
+#av{flex:none;width:150px;height:150px;border-radius:50%;background:#fff;border:6px solid #1d1410;overflow:hidden}
+#bub{flex:1;background:#fff;border:6px solid #1d1410;border-radius:30px;padding:18px 30px;height:220px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;justify-content:center}
+#who{font:400 30px/1 'Luckiest Guy';color:#ff4f2e;margin-bottom:6px}
+#line{font-weight:900;font-size:38px;line-height:1.25}
+#line .off{opacity:0}
+#fact{flex:none;width:440px;height:220px;box-sizing:border-box;background:#1d1410;color:#ffe14d;border-radius:30px;padding:20px 26px;transform:rotate(1.5deg)}
+#fact b{display:block;font:400 30px/1 'Luckiest Guy';color:#ff8a6a;margin-bottom:8px}
+#fact span{font-size:27px;font-weight:800;line-height:1.3;color:#fff3d6}
+#big{position:absolute;inset:808px 0 0 0;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+#big h1{margin:0;font:400 120px/1 'Luckiest Guy';color:#1d1410}
+#big h1 span{color:#ff4f2e}
+#big p{margin:8px 0 0;font-size:40px;font-weight:900}
+{{CSS}}
+</style></head><body>
+<div id="stage">
+  <svg id="svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs>{{LOU}}</defs><g id="scene"></g></svg>
+  <div id="chip"></div>
+</div>
+<div id="band">
+  <div id="av"><svg viewBox="-60 -60 120 120" width="150" height="150"><g transform="rotate(-90) scale(.95)"><g class="a bob"><use href="#lou"/></g></g></svg></div>
+  <div id="bub"><div id="who">Lou says:</div><div id="line"></div></div>
+  <div id="fact"><b>Real science</b><span id="factT"></span></div>
+</div>
+<div id="big"><h1>Lou the <span>Louse</span></h1><p id="bigP"></p></div>
+<script src="scenes.js"></script>
+<script>
+const SC=[{intro:1,base:0,dur:4,line:'',big:'How lice get on your head (by the louse herself)'}]
+  .concat(S.map((s,k)=>({...s,base:k,n:k+1})))
+  .concat([{outro:1,base:0,dur:5,big:'Now go check your head. I\'ll wait...'}]);
+let t0=0;
+SC.forEach(s=>{
+  if(!s.dur){const w=s.line.split(' ').length;s.dur=Math.min(12,Math.max(7,w/3.4+3));}
+  s.start=t0;t0+=s.dur;
+});
+window.TOTAL=t0;
+window.TIMELINE=SC.map(s=>({start:s.start,dur:s.dur,base:s.base,n:s.n||0}));
+const $=id=>document.getElementById(id),svg=$('svg');
+let cur=-1;
+window.renderAt=t=>{
+  let k=SC.findIndex(s=>t>=s.start&&t<s.start+s.dur);if(k<0)k=SC.length-1;
+  const s=SC[k],local=t-s.start,base=S[s.base];
+  if(k!==cur){
+    cur=k;
+    $('scene').innerHTML=base.svg();$('scene').setAttribute('transform',`translate(0 ${({1:-75})[s.base]||0})`);
+    $('stage').style.background=base.bg;
+    const card=s.intro||s.outro;
+    $('chip').style.display=card?'none':'block';
+    $('chip').textContent=card?'':`${s.n}. ${s.t}`;
+    $('band').style.display=card?'none':'flex';
+    $('big').style.display=card?'flex':'none';
+    $('bigP').textContent=s.big||'';
+    if(!card){
+      $('line').innerHTML=s.line.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+      $('factT').innerHTML=s.facts[0];
+    }
+  }
+  if(!(s.intro||s.outro)){
+    const ws=$('line').children,shown=Math.floor(local*3.4)+1;
+    for(let i=0;i<ws.length;i++)ws[i].className=i<shown?'':'off';
+  }
+  svg.pauseAnimations();svg.setCurrentTime(local);
+  document.getAnimations().forEach(a=>{a.pause();a.currentTime=local*1000});
+};
+</script>
+</body></html>

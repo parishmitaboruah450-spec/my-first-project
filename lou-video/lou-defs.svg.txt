@@ -1,0 +1,16 @@
+<g id="lou">
+            <g fill="none" stroke="#4a2e1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 -8 q-6 -16 -18 -22 l-6 3"/><path d="M15 -10 q0 -18 -8 -29 l-6 2"/><path d="M23 -8 q9 -15 8 -28 l-6 -1"/>
+              <path d="M6 8 q-6 16 -18 22 l-6 -3"/><path d="M15 10 q0 18 -8 29 l-6 -2"/><path d="M23 8 q9 15 8 28 l-6 1"/>
+              <path d="M41 -5 q8 -12 18 -10"/><path d="M41 5 q8 12 18 10"/>
+            </g>
+            <ellipse cx="-16" cy="0" rx="31" ry="21" fill="#d8b088" stroke="#4a2e1a" stroke-width="4"/>
+            <g fill="none" stroke="#a87a50" stroke-width="3"><path d="M-32 -15 q-5 15 0 30"/><path d="M-20 -19 q-5 19 0 38"/><path d="M-8 -19 q-5 19 0 38"/></g>
+            <ellipse cx="13" cy="0" rx="12" ry="13" fill="#c99a6e" stroke="#4a2e1a" stroke-width="4"/>
+            <ellipse cx="32" cy="0" rx="13" ry="12" fill="#d8b088" stroke="#4a2e1a" stroke-width="4"/>
+            <circle cx="33" cy="-7" r="7" fill="#fff" stroke="#4a2e1a" stroke-width="2.5"/><circle cx="35.5" cy="-7" r="3.2" fill="#1d1410"/>
+            <circle cx="33" cy="7" r="7" fill="#fff" stroke="#4a2e1a" stroke-width="2.5"/><circle cx="35.5" cy="7" r="3.2" fill="#1d1410"/>
+            <path d="M43 -3 q4 3 0 6" fill="none" stroke="#4a2e1a" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="-26" cy="-6" r="4" fill="#ff8a7a" opacity=".7"/>
+          </g>
+        
