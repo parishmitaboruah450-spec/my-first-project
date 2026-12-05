@@ -4,6 +4,7 @@ const path = require('path');
 const { SR, Bus, reverb } = require('./engine/audio/dsp');
 const I = require('./engine/audio/instruments');
 const MIX = require('./engine/audio/mix');
+const Voice = require('./engine/audio/voice');
 const sc = require('./score');
 const { T, BEAT, DURATION, m, ev, clock } = sc;
 
@@ -82,19 +83,24 @@ for (const sq of sc.squishPulses) {
 // --- SFX: finale boom ---
 fx.addMono(I.subBoom(1.5), ev.done, 0.45);
 
+// --- voiceover ---
+const out = path.join(__dirname, 'out');
+const vo = Voice.speak(sc.vo, { out, length: DURATION, rate: 170 });
+
 // --- mix ---
 MIX.sidechain([pad, bass], kicks);
 const stems = {
   drums, bass, pad, mel, fx,
+  voice: vo.bus,
   verb: reverb(verb, { room: 0.68, damp: 0.45 }),
 };
-const GAIN = { drums: 0.42, bass: 0.62, pad: 2.4, mel: 1.0, fx: 0.72, verb: 0.85 };
-const out = path.join(__dirname, 'out');
+const GAIN = { drums: 0.42, bass: 0.62, pad: 2.4, mel: 1.0, fx: 0.72, voice: 1.0, verb: 0.85 };
 const mix = MIX.mixdown(stems, GAIN, { stemDir: process.env.STEMS ? out : null });
+MIX.duck([mix], vo.bus, { depth: 0.45 });
 MIX.highpass(mix, 22);
 MIX.fadeOut(mix, DURATION - 1.5, DURATION);
 const M = MIX.master(mix, parseFloat(process.env.DRIVE || '0.8'), undefined, {
   lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : null,
 });
 MIX.writeWav(path.join(out, 'music.wav'), mix);
-console.log(`wrote out/music.wav (${DURATION.toFixed(2)}s${M.lufs !== undefined ? `, ${M.lufs.toFixed(1)} LUFS at drive ${M.drive.toFixed(2)}` : ''})`);
+console.log(`wrote out/music.wav (${DURATION.toFixed(2)}s${M.lufs !== undefined ? `, ${M.lufs.toFixed(1)} LUFS at drive ${M.drive.toFixed(2)}` : ''}  voice: ${vo.engine})`);

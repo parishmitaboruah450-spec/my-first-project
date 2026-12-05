@@ -1,7 +1,9 @@
 // THE FILM — draws frame t. Pure function of t: no state, no Math.random().
 (function () {
-  const U = globalThis.U, G = globalThis.G, S = globalThis.SCORE, Studio = globalThis.Studio;
+  const U = globalThis.U, G = globalThis.G, S = globalThis.SCORE, Studio = globalThis.Studio, Subs = globalThis.Subs;
   const { ev, clock, BEAT } = S;
+
+  let VO = null, SUBS = [];
   const { clamp, lerp, ease } = U;
   const W = G.W, H = G.H;   // 1080 × 1920 for 9:16
 
@@ -475,6 +477,10 @@
 
   // ── main ─────────────────────────────────────────────────────────────
   Studio.film({
+    async init() {
+      VO = await Studio.loadJSON('out/voice.json');
+      SUBS = Subs.fromVoice(VO, { maxWords: 7 });
+    },
     draw(ctx, t) {
       if (t < 0.1) return;
       drawBg(ctx, t);
@@ -487,6 +493,8 @@
       else if (t < ev.squish)    dryScene(ctx, t);
       else if (t < ev.done)      squishScene(ctx, t);
       else                       finaleScene(ctx, t);
+
+      Subs.draw(ctx, t, SUBS, { style: 'pop', size: 54 });
     },
     post: { paper: 0.3, vignette: 0.2, grain: 0.04 },
   });

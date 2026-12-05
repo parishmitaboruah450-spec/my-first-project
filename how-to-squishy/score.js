@@ -103,11 +103,23 @@
     done:      { t: ev.done,      sync: 'av' },
   };
 
+  // Voiceover lines — read by Voice.speak in song.js
+  const vo = [
+    { at: 0.5,                  text: 'Hey! Let\'s make a squishy toy!',                        who: 'narrator' },
+    { at: ev.materials + 0.2,   text: 'You\'ll need foam, scissors, paint, and a brush.',        who: 'narrator' },
+    { at: ev.step1 + 0.3,       text: 'Step one: cut your foam into a bread loaf shape.',        who: 'narrator' },
+    { at: ev.step2 + 0.3,       text: 'Step two: paint it with a base color. Pink looks great!', who: 'narrator' },
+    { at: ev.step3 + 0.3,       text: 'Step three: add cute eyes and a smile.',                  who: 'narrator' },
+    { at: ev.step4 + 0.3,       text: 'Step four: let it dry for two to three hours.',           who: 'narrator' },
+    { at: ev.squish + 0.3,      text: 'Step five: squeeze it and watch it slowly spring back!',  who: 'narrator' },
+    { at: ev.done + 0.5,        text: 'You made your very own squishy!',                         who: 'narrator' },
+  ];
+
   const SCORE = {
     FPS, FORMAT, W, H, SAFE, WIDE, DURATION,
     clock, T, BEAT, S, m,
     chords, chordAt,
-    ev, markers,
+    ev, markers, vo,
     melody, materialPops, snips, paintStrokes, squishPulses, MELODY, PATS,
   };
   if (node) module.exports = SCORE; else globalThis.SCORE = SCORE;
