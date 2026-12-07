@@ -242,7 +242,6 @@
         sun(ctx, ILL.cx + 270, ILL.cy - 210, 60, t);
         G.line(ctx, [[ILL.cx + 220, ILL.cy - 160], [ILL.cx - 40, ILL.cy + 10]], { color: 'rgba(246,217,107,0.7)', lw: 4, seed: 201 });
         globe(ctx, ILL.cx + 280, ILL.cy + 150, 90, t, false);
-        G.text(ctx, '~240 BC', ILL.cx - 90, ILL.cy - 160, { size: 60, fam: 'Bungee', weight: 400, color: C.yellow, align: 'center', alpha: on(t, x.reveal, 0.3) });
       },
     },
     m2: {
