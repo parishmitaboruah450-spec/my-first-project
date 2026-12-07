@@ -94,3 +94,28 @@ Hindi cut has its own timing, and its own soundtrack in `soundtrack-hi.mp3`.
 `index.html?record` shows only the stage. The export scripts use it to step
 through the film frame by frame for video. Shorts must be 3 minutes or less,
 and this one runs 2:58.
+
+## 5 Things School Got WRONG (YouTube Short)
+
+`school-myths/` is a 41-second vertical (9:16, 1080×1920) myth-busting Short,
+drawn on a chalkboard. A narrator reads the script. In each myth the claim is
+chalked on the board word by word as it's spoken. Then the beat cuts out on a
+record scratch, a red stamp (WRONG! / NOPE! / NO! / STILL WRONG! / BUSTED!)
+slams down in the pause, and an eraser wipes the drawing over to the truth:
+
+1. Columbus: the Greeks measured the Earth around 240 BC.
+2. Napoleon: about 5'7", and "Little Boney" came from British cartoons.
+3. The Great Wall: a few metres wide, seen from 400 km up.
+4. The brain: activity almost everywhere.
+5. Lightning: the Empire State Building is struck 20+ times a year. Here a
+   bolt lands on every beat.
+
+It was built with the animation-studio engine (in `engine/`, vendored):
+
+- `score.js` is the one timeline that the music (`song.js`, a boom-bap bed
+  plus every hit) and the picture (`film.js`) both read.
+- The narration is Kokoro-82M (`af_heart`). `tools/kokoro_vo.py` speaks
+  `tools/narration.json` and writes `vo/*.wav` and `vo/voice-data.js`, with
+  word times for the captions.
+
+Rebuild it with `node song.js` and `node engine/render.js video`, then `mux`.

@@ -1,0 +1,77 @@
+{
+  "voice": "af_heart",
+  "speed": 1.22,
+  "note": "Each myth is two takes: the myth (q) and the debunk (a), so the WRONG stamp lands in the breath between them. say = what the narrator reads; show = how a phrase is written in the captions.",
+  "segments": [
+    {
+      "id": "h1",
+      "say": "Your teacher lied to you!"
+    },
+    {
+      "id": "h2",
+      "say": "Here are five things school got completely wrong."
+    },
+    {
+      "id": "m1q",
+      "say": "Columbus proved the Earth was round?"
+    },
+    {
+      "id": "m1a",
+      "say": "Wrong! Ancient Greeks figured that out over seventeen hundred years before him.",
+      "show": [
+        [
+          "seventeen hundred",
+          "1,700"
+        ]
+      ]
+    },
+    {
+      "id": "m2q",
+      "say": "Napoleon was ridiculously short?"
+    },
+    {
+      "id": "m2a",
+      "say": "Nope! He was around five foot seven, and the short-man story was British propaganda.",
+      "show": [
+        [
+          "five foot seven,",
+          "5’7”,"
+        ]
+      ]
+    },
+    {
+      "id": "m3q",
+      "say": "You can see the Great Wall from space?"
+    },
+    {
+      "id": "m3a",
+      "say": "Actually, no! It's far too narrow to spot with the naked eye."
+    },
+    {
+      "id": "m4q",
+      "say": "We only use ten percent of our brains?",
+      "show": [
+        [
+          "ten percent",
+          "10%"
+        ]
+      ]
+    },
+    {
+      "id": "m4a",
+      "say": "Still wrong! Brain scans show activity across almost the entire brain."
+    },
+    {
+      "id": "m5q",
+      "say": "Lightning never strikes twice?"
+    },
+    {
+      "id": "m5a",
+      "say": "Tell that to the Empire State Building, which gets struck dozens of times a year!"
+    },
+    {
+      "id": "cta",
+      "say": "Which one surprised you most? Subscribe for more!"
+    }
+  ]
+}
