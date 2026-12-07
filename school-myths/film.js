@@ -398,6 +398,11 @@
       scaled(ctx, CX - 50, 1060, bk, 0, () => {
         UI.button(ctx, 0, 0, 520, 128, 'SUBSCRIBE', t, { tTap: S.ev.tap, done: 'SUBSCRIBED', bg: '#E8463C', doneBg: '#5B6770', size: 54 });
       });
+      // the press: a chalk burst around the button
+      if (t >= S.ev.tap && t < S.ev.tap + 0.5) {
+        const u = (t - S.ev.tap) / 0.5;
+        G.rays(ctx, CX - 50, 1060, { n: 16, r0: 300 + 120 * u, r1: 360 + 200 * u, color: C.yellow, lw: 6, alpha: 1 - u, spin: 0 });
+      }
       const ring = t >= S.ev.bell ? Math.sin((t - S.ev.bell) * 30) * 0.5 * Math.exp(-(t - S.ev.bell) * 3) : 0;
       scaled(ctx, CX + 290, 1060, bk, ring, () => {
         G.poly(ctx, [[-40, 30], [40, 30], [30, -10], [20, -40], [0, -52], [-20, -40], [-30, -10]], { fill: C.yellow, stroke: C.chalk, lw: 4, seed: 370 });
@@ -427,6 +432,7 @@
       let flash = t >= S.ev.open ? 0.45 * Math.exp(-(t - S.ev.open) * 12) : 0;
       for (const x of S.myths) if (t >= x.stamp) flash = Math.max(flash, 0.5 * Math.exp(-(t - x.stamp) * 14));
       for (const b of S.bolts) if (t >= b) flash = Math.max(flash, 0.35 * Math.exp(-(t - b) * 12));
+      if (t >= S.ev.tap) flash = Math.max(flash, 0.4 * Math.exp(-(t - S.ev.tap) * 14));
       if (flash > 0.01) { ctx.fillStyle = `rgba(255,252,240,${flash})`; ctx.fillRect(0, 0, W, H); }
       Subs.draw(ctx, t, S.subtitles, { style: 'pop', size: 66, highlight: '#F6D96B' });
     },

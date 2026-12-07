@@ -41,8 +41,9 @@ bolts.forEach((t, i) => {
 });
 
 // ---------- the call to action: the button press and the bell ----------
-fx.addMono(I.tvClick(), ev.tap, 0.5);
-fx.addMono(I.pop(2400, 77), ev.tap + 0.02, 0.5);
+fx.addMono(I.woodTick(1.4), ev.tap, 0.9);       // a sharp click exactly on the press
+fx.addMono(I.pop(2400, 77), ev.tap, 0.5);
+fx.addMono(I.thud(120, 0.06, 78), ev.tap, 0.5);
 [0, 0.16].forEach((d, i) => { const b = I.bell(1568 + i * 330, 0.9, 2.4); fx.addMono(b, ev.bell + d, 0.22); verb.addMono(b, ev.bell + d, 0.15); });
 
 // ---------- the narration (Kokoro, made by tools/kokoro_vo.py), placed by the score ----------
